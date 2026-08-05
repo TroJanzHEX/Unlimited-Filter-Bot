@@ -61,12 +61,12 @@ def parser(text, keyword):
                 if bool(match.group(5)) and buttons:
                     buttons[-1].append(InlineKeyboardButton(
                         text=match.group(2),
-                        callback_data=f"alertmessage:{i}:{keyword}"
+                        callback_data=f"alertmessage:{i}:{keyword.replace(':', '_')}"
                     ))
                 else:
                     buttons.append([InlineKeyboardButton(
                         text=match.group(2),
-                        callback_data=f"alertmessage:{i}:{keyword}"
+                        callback_data=f"alertmessage:{i}:{keyword.replace(':', '_')}"
                     )])
                 i = i + 1
                 alerts.append(match.group(4))
