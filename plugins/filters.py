@@ -1,6 +1,7 @@
 import os
 import re
 import io
+import ast
 import pyrogram
 
 from pyrogram import filters, Client
@@ -336,7 +337,7 @@ async def give_filter(client,message):
                         if btn == "[]":
                             await message.reply_text(reply_text, disable_web_page_preview=True)
                         else:
-                            button = eval(btn)
+                            button = ast.literal_eval(btn)
                             await message.reply_text(
                                 reply_text,
                                 disable_web_page_preview=True,
@@ -349,7 +350,7 @@ async def give_filter(client,message):
                                 caption=reply_text or ""
                             )
                         else:
-                            button = eval(btn) 
+                            button = ast.literal_eval(btn)
                             await message.reply_cached_media(
                                 fileid,
                                 caption=reply_text or "",
@@ -370,4 +371,3 @@ async def give_filter(client,message):
             )
         except:
             pass
-      
