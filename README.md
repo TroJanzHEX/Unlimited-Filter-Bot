@@ -87,12 +87,20 @@ Thanks to [InfotelGroup](https://telegram.dog/InFoTel_Group) and [Erich Daniken]
 ### Deploy to Heroku
 [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/TroJanzHEX/Unlimited-Filter-Bot)
 
-### Deploy in your vps
+### Deploy on a VPS
+
+Install the dependencies and copy the example configuration:
+
 ```sh
 git clone https://github.com/TroJanzHEX/Unlimited-Filter-Bot
 cd Unlimited-Filter-Bot
-pip3 install -r requirements.txt
-# <Create config.py appropriately>
+python3 -m pip install -r requirements.txt
+cp sample_config.py config.py
+```
+
+Set the required values listed under [Configs](#configs) in your environment, then start the bot:
+
+```sh
 python3 bot.py
 ```
 
